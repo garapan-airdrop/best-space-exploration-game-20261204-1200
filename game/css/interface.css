@@ -1,0 +1,265 @@
+/* Lumen Drift interface: a quiet cockpit HUD over the starfield. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  color: #e8eef7;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+#topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(4, 8, 20, 0.92), rgba(4, 8, 20, 0.55) 80%, transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #9db8d8;
+  font-size: 12px;
+}
+
+.meters {
+  display: flex;
+  gap: 14px;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.meter-track {
+  width: 130px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.2s linear;
+}
+
+.meter-fill.fuel { background: #5fe8ff; }
+.meter-fill.hull { background: #8dff9e; }
+.meter-fill.low { background: #ff5d7a; }
+
+.stats {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(8, 12, 26, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat.helium { color: #5fe8ff; }
+.stat.crystal { color: #ffb347; }
+.stat.data { color: #d9a0ff; }
+.stat.timer { color: #ffffff; }
+.stat.timer.low { color: #ff5d7a; border-color: #ff5d7a; }
+.stat.score { color: #ffd76a; }
+
+#objective {
+  position: fixed;
+  top: 58px;
+  left: 16px;
+  padding: 6px 12px;
+  background: rgba(8, 12, 26, 0.78);
+  border: 1px solid rgba(141, 255, 158, 0.55);
+  border-radius: 4px;
+  color: #8dff9e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  z-index: 5;
+}
+
+#log-panel {
+  position: fixed;
+  top: 58px;
+  right: 16px;
+  width: 300px;
+  max-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 12, 26, 0.78);
+  border: 1px solid rgba(120, 180, 255, 0.35);
+  border-radius: 6px;
+  padding: 10px 12px;
+  z-index: 5;
+}
+
+#log-panel h2 {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9db8d8;
+}
+
+#discovery-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.log-entry {
+  padding: 5px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 8px;
+}
+
+.log-time {
+  color: #7f96b5;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.log-discovery .log-text { color: #8dff9e; }
+.log-collect .log-text { color: #ffd76a; }
+.log-danger .log-text { color: #ff8ba0; }
+.log-info .log-text { color: #c9d8ec; }
+
+#scan-button {
+  margin-top: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #04121a;
+  background: #5fe8ff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#scan-button:disabled {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: default;
+}
+
+#toast {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  background: rgba(8, 12, 26, 0.88);
+  border: 1px solid rgba(95, 232, 255, 0.6);
+  border-radius: 6px;
+  color: #d8f6ff;
+  font-size: 16px;
+  font-weight: 600;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 9px 12px;
+  background: linear-gradient(0deg, rgba(4, 8, 20, 0.92), transparent);
+  color: #9db8d8;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#end-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 10, 0.72);
+  z-index: 10;
+}
+
+.end-card {
+  text-align: center;
+  background: rgba(8, 12, 26, 0.95);
+  border: 1px solid rgba(95, 232, 255, 0.5);
+  border-radius: 8px;
+  padding: 32px 48px;
+  max-width: 520px;
+}
+
+.end-card h2 {
+  margin: 0 0 8px 0;
+  letter-spacing: 2px;
+}
+
+#end-score {
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffd76a;
+  margin: 8px 0;
+}
+
+#end-detail {
+  color: #c9d8ec;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.end-restart {
+  color: #5fe8ff;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.hidden { display: none !important; }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Drift — Survey the Kestrel Reach</title>
+<link rel="stylesheet" href="css/interface.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<header id="topbar">
+  <div class="brand">LUMEN DRIFT <span class="brand-sub">· Kestrel Reach survey</span></div>
+  <div class="meters">
+    <div class="meter"><span id="fuel-text">FUEL 100</span><div class="meter-track"><div id="fuel-fill" class="meter-fill fuel"></div></div></div>
+    <div class="meter"><span id="hull-text">HULL 100</span><div class="meter-track"><div id="hull-fill" class="meter-fill hull"></div></div></div>
+  </div>
+  <div class="stats">
+    <span id="stat-helium" class="stat helium">He-3 0</span>
+    <span id="stat-crystal" class="stat crystal">Crystal 0</span>
+    <span id="stat-data" class="stat data">Data 0</span>
+    <span id="stat-timer" class="stat timer">06:00</span>
+    <span id="stat-score" class="stat score">Score 0</span>
+  </div>
+</header>
+
+<div id="objective">Surveyed 0/6</div>
+
+<aside id="log-panel">
+  <h2>Discovery log</h2>
+  <ul id="discovery-log"></ul>
+  <button id="scan-button" type="button">SCAN [E]</button>
+</aside>
+
+<div id="toast" class="hidden"></div>
+
+<footer id="hint">
+  <span>WASD / arrows — thrust</span>
+  <span>Shift — boost</span>
+  <span>E — scan a world</span>
+  <span>Click map — set nav marker</span>
+  <span>R — restart</span>
+  <span>M — mute</span>
+</footer>
+
+<div id="end-screen" class="hidden">
+  <div class="end-card">
+    <h2>Expedition over</h2>
+    <p id="end-score">Score 0</p>
+    <p id="end-detail"></p>
+    <p class="end-restart">Press R to fly again</p>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
